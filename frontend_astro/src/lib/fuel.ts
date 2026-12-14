@@ -20,6 +20,9 @@ export async function updateDataFromMinistry() {
   const response = await fetch(url);
   const data = await response.json();
   const listaEESS = data.ListaEESSPrecio;
+  if (!Array.isArray(listaEESS) || listaEESS.length === 0) {
+    throw new Error(`Ministry API returned no stations (HTTP ${response.status}, ResultadoConsulta: ${data.ResultadoConsulta}, Fecha: ${data.Fecha})`);
+  }
   const stations = [];
   const historyRows = [];
   const today = new Date().toISOString().split('T')[0];

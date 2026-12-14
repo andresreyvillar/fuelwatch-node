@@ -16,7 +16,7 @@ export async function updateDataFromMinistry(): Promise<{ success: boolean; coun
 
 **Logica**:
 1. Fetch a `https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/`
-2. Extrae `data.ListaEESSPrecio`
+2. Extrae `data.ListaEESSPrecio`. Si no es un array o esta vacio, lanza `Error("Ministry API returned no stations (HTTP <status>, ResultadoConsulta: <data.ResultadoConsulta>, Fecha: <data.Fecha>)")` sin escribir nada en Supabase
 3. Para cada estacion:
    - `parseInt(eess['IDEESS'])` -> `id_ss`
    - `parsePrice(eess['Precio Gasoleo A'])` -> `precio_diesel`
