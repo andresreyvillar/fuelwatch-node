@@ -17,7 +17,7 @@ Ninguno.
 1. Llama a `updateDataFromMinistry()` de `fuel.ts`
 2. Loguea inicio y resultado con `console.log('[update-prices] ...')`
 3. La funcion:
-   - Fetch a la API del Ministerio: `https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/`
+   - Fetch a la API del Ministerio: `https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/`
    - Parsea JSON, extrae `ListaEESSPrecio`
    - Para cada estacion:
      - Parsea precios (formato espanol con coma -> float)

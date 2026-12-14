@@ -18,8 +18,8 @@ Cloudflare Pages (edge)
   ▼
 Ministry API (gobierno de Espana)
   │
-  ├─ GET https://sedeaplicaciones.minetur.gob.es/
-  │      ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/
+  ├─ GET https://energia.serviciosmin.gob.es/
+  │      ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/
   │
   ├─ Response: JSON con ListaEESSPrecio (12000+ estaciones)
   │
@@ -61,7 +61,7 @@ Response: { success: true, count: 12456 }
 #### 2. Fetch del Ministerio
 
 ```
-URL: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/
+URL: https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/
 Metodo: GET
 Respuesta: JSON (~5MB)
 ```

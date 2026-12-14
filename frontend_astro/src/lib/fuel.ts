@@ -16,7 +16,7 @@ function parseCoordinate(value: string | undefined): number | null {
 }
 
 export async function updateDataFromMinistry() {
-  const url = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
+  const url = 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/';
   const response = await fetch(url);
   const data = await response.json();
   const listaEESS = data.ListaEESSPrecio;

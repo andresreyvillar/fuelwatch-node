@@ -15,7 +15,7 @@ export async function updateDataFromMinistry(): Promise<{ success: boolean; coun
 ```
 
 **Logica**:
-1. Fetch a `https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/`
+1. Fetch a `https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/`
 2. Extrae `data.ListaEESSPrecio`
 3. Para cada estacion:
    - `parseInt(eess['IDEESS'])` -> `id_ss`
