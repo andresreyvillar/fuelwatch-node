@@ -26,8 +26,8 @@ export async function updateDataFromMinistry(): Promise<{ success: boolean; coun
    - Resto de campos: Rotulo, Horario, Direccion, Provincia, Localidad, C.P., coordenadas
    - `fecha_actualizacion`: `new Date().toISOString()`
 4. Crea registro `price_history` si al menos 1 precio > 0 (precios = 0 se guardan como null)
-5. Upsert a `servicestations` en batches de 1000 (ON CONFLICT id_ss)
-6. Upsert a `price_history` en batches de 1000 (ON CONFLICT station_id, fecha)
+5. Upsert a `servicestations` en batches de 1000 (ON CONFLICT id_ss). Si Supabase devuelve `error`, lanza `Error("servicestations upsert failed: <error.message>")`
+6. Upsert a `price_history` en batches de 1000 (ON CONFLICT station_id, fecha). Si Supabase devuelve `error`, lanza `Error("price_history upsert failed: <error.message>")`
 
 **parsePrice** (funcion local):
 ```typescript

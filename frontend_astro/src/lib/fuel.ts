@@ -71,12 +71,14 @@ export async function updateDataFromMinistry() {
   const batchSize = 1000;
   for (let i = 0; i < stations.length; i += batchSize) {
     const batch = stations.slice(i, i + batchSize);
-    await client.from('servicestations').upsert(batch, { onConflict: 'id_ss' });
+    const { error } = await client.from('servicestations').upsert(batch, { onConflict: 'id_ss' });
+    if (error) throw new Error(`servicestations upsert failed: ${error.message}`);
   }
 
   for (let i = 0; i < historyRows.length; i += batchSize) {
     const batch = historyRows.slice(i, i + batchSize);
-    await client.from('price_history').upsert(batch, { onConflict: 'station_id,fecha' });
+    const { error } = await client.from('price_history').upsert(batch, { onConflict: 'station_id,fecha' });
+    if (error) throw new Error(`price_history upsert failed: ${error.message}`);
   }
 
   return { success: true, count: stations.length };
