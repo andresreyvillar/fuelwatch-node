@@ -14,9 +14,10 @@ Ninguno.
 
 ## Logica
 
-1. Llama a `updateDataFromMinistry()` de `fuel.ts`
-2. Loguea inicio y resultado con `console.log('[update-prices] ...')`
-3. La funcion:
+1. Lee `SUPABASE_URL` y `SUPABASE_SERVICE_KEY` de `locals.runtime.env` (secretos de Cloudflare Pages, tipados en `src/env.d.ts`). Si falta alguno, lanza `Error('SUPABASE_URL and SUPABASE_SERVICE_KEY must be set as Cloudflare Pages secrets')` (respuesta 500). La clave anon de `lib/supabase.ts` no sirve: RLS bloquea sus escrituras en `servicestations` y `price_history`
+2. Llama a `updateDataFromMinistry(createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY))` de `fuel.ts`
+3. Loguea inicio y resultado con `console.log('[update-prices] ...')`
+4. La funcion:
    - Fetch a la API del Ministerio: `https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/`
    - Parsea JSON, extrae `ListaEESSPrecio`
    - Para cada estacion:
@@ -98,7 +99,7 @@ Solo se crea si al menos un precio es > 0. Los precios = 0 se guardan como `null
 
 ## Trigger
 
-- **GitHub Actions**: Cron cada hora (`0 * * * *`)
+- **GitHub Actions**: Cron cada hora (`0 * * * *`), `curl -sS --fail-with-body --max-time 120 https://fuelwatch.pages.dev/api/update-prices`
 - **Manual**: Tambien se puede llamar directamente via navegador o curl
 
 ## Seguridad
@@ -108,3 +109,5 @@ No tiene autenticacion. Cualquiera puede llamar al endpoint. La operacion es ide
 ## Dependencias
 
 - `updateDataFromMinistry()` de `lib/fuel.ts`
+- `createClient()` de `@supabase/supabase-js`
+- Secretos de Cloudflare Pages: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`

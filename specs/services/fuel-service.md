@@ -11,7 +11,7 @@ Modulo principal de logica de negocio. Contiene todas las funciones para buscar 
 ### updateDataFromMinistry()
 
 ```typescript
-export async function updateDataFromMinistry(): Promise<{ success: boolean; count: number }>
+export async function updateDataFromMinistry(client: SupabaseClient): Promise<{ success: boolean; count: number }>
 ```
 
 **Logica**:

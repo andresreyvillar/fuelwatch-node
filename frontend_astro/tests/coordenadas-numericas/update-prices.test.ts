@@ -2,6 +2,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { fakeDatabase } from '../support/fake-supabase';
 
 vi.mock('../../src/lib/supabase', async () => ({ supabase: (await import('../support/fake-supabase')).fakeSupabase }));
+vi.mock('@supabase/supabase-js', async () => {
+  const { fakeSupabase } = await import('../support/fake-supabase');
+  return { createClient: () => fakeSupabase };
+});
 
 import { GET } from '../../src/pages/api/update-prices';
 
@@ -28,8 +32,10 @@ const givenMinistryPublishes = (stations: MinistryStation[]): void => {
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ Fecha: '12/10/2026 9:00:00', ListaEESSPrecio: stations }))));
 };
 
-const runSync = async (): Promise<number> => {
-  const response = await GET({} as unknown as GetContext);
+const SECRETS = { SUPABASE_URL: 'https://example.supabase.co', SUPABASE_SERVICE_KEY: 'service-key' };
+
+const runSync = async (env: Record<string, string> = SECRETS): Promise<number> => {
+  const response = await GET({ locals: { runtime: { env } } } as unknown as GetContext);
   return response.status;
 };
 
@@ -83,5 +89,15 @@ describe('GET /api/update-prices — comportamiento que se conserva', () => {
     expect(fakeDatabase.upserted('price_history')).toEqual([
       expect.objectContaining({ station_id: 362, diesel: 1.469, gas95: 1.559, diesel_extra: null, gas98: null }),
     ]);
+  });
+});
+
+describe('GET /api/update-prices — credenciales de escritura', () => {
+  test('sin los secretos de Supabase devuelve 500 y no escribe nada', async () => {
+    givenMinistryPublishes([ministryStation('362', '42,240611', '-8,720278')]);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(await runSync({})).toBe(500);
+    expect(fakeDatabase.upserted('servicestations')).toEqual([]);
   });
 });

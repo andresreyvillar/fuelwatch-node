@@ -7,13 +7,13 @@
 ```
 GitHub Actions (cron cada hora)
   │
-  ├─ curl https://fuel-watch.pages.dev/api/update-prices
+  ├─ curl https://fuelwatch.pages.dev/api/update-prices
   │
   ▼
 Cloudflare Pages (edge)
   │
   ├─ GET /api/update-prices
-  │   └─ updateDataFromMinistry()
+  │   └─ updateDataFromMinistry(client con SUPABASE_SERVICE_KEY)
   │
   ▼
 Ministry API (gobierno de Espana)

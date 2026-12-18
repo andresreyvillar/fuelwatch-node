@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { matchProvinces, PROVINCE_SORT_COLUMNS, type ProvinceSortFuel, type Suggestion } from './provinces';
 import { boxAround, cheapestPerSection, chunkRanges, cumulativeKm, decodePolyline6, locateInSpan, projectSpan, simplifyForDrawing, type LonLat } from './route';
@@ -15,7 +16,7 @@ function parseCoordinate(value: string | undefined): number | null {
   return DECIMAL.test(normalized) ? Number(normalized) : null;
 }
 
-export async function updateDataFromMinistry() {
+export async function updateDataFromMinistry(client: SupabaseClient) {
   const url = 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/';
   const response = await fetch(url);
   const data = await response.json();
@@ -67,7 +68,6 @@ export async function updateDataFromMinistry() {
     }
   }
 
-  const client = checkSupabase();
   const batchSize = 1000;
   for (let i = 0; i < stations.length; i += batchSize) {
     const batch = stations.slice(i, i + batchSize);

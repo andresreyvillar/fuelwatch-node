@@ -80,10 +80,10 @@ No linter or formatter is installed yet (ESLint/Prettier gates are optional in `
 ## Architecture notes (cross-file)
 
 - **Two independent price-sync paths, same logic duplicated:**
-  1. `scripts/sync-prices.mjs` (repo root) — run hourly by `.github/workflows/sync-fuel-prices.yml`. Reads `SUPABASE_URL` / `SUPABASE_KEY` from `process.env` (GitHub secrets). This is the production sync.
-  2. `GET /api/update-prices` → `updateDataFromMinistry()` in `src/lib/fuel.ts`, running inside the Cloudflare worker.
+  1. `GET /api/update-prices` → `updateDataFromMinistry()` in `src/lib/fuel.ts`, running inside the Cloudflare worker. This is the production sync: `.github/workflows/sync-fuel-prices.yml` curls it hourly, because the Ministry API drops connections from GitHub runners (since 2026-12-10).
+  2. `scripts/sync-prices.mjs` (repo root) — manual run only. Reads `SUPABASE_URL` / `SUPABASE_KEY` from `process.env`; works from a Spanish IP.
   Both fetch the Ministry API (`energia.serviciosmin.gob.es/ServiciosRestCarburantes/...`), parse comma-decimal prices and upsert stations + daily history into Supabase. A change to parsing, field mapping or the Ministry URL must be applied to **both**. See `specs/flows/data-sync-flow.md`.
-- **Supabase credentials are hardcoded** in `src/lib/supabase.ts` (public anon key) because Cloudflare Pages doesn't inject env vars into the SSR runtime. Don't switch it to `import.meta.env` / `process.env`; see `CLOUDFLARE_ENV_SETUP.md` before touching env handling.
+- **Supabase credentials are hardcoded** in `src/lib/supabase.ts` (public anon key) because Cloudflare Pages doesn't inject env vars into the SSR runtime. Exception: `/api/update-prices` needs write access (RLS blocks the anon key) and reads the Pages secrets `SUPABASE_URL` / `SUPABASE_SERVICE_KEY` from `locals.runtime.env`. Don't switch it to `import.meta.env` / `process.env`; see `CLOUDFLARE_ENV_SETUP.md` before touching env handling.
 - Deployment config lives in both `frontend_astro/wrangler.toml` (Pages, `pages_build_output_dir = "dist"`) and `frontend_astro/wrangler.jsonc` (worker, `nodejs_compat`). Cron/Actions setup is documented in `GITHUB_ACTION_SETUP.md` and `frontend_astro/CRON_SETUP.md`.
 
 ## Process: specs vs. VSK
